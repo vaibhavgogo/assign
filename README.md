@@ -1,58 +1,58 @@
-# Frontend assignment: "What do I do first?"
+# All work: redesign
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+**Live:** https://vaibhavgogo.github.io/assign/
+**Demo states:** `?data=empty` (no data) · `?data=x5` (250 items) · or use the "Demo" dropdown
 
-![The starting screen](docs/starting-screen.png)
+## The 3 questions (10 am)
+1. **What is late right now?**
+2. **What is blocked, or waiting on the client?**
+3. **What is due today or this week, and which of it is mine?**
 
-All names, clients and brands in this repo are made up.
+## How each is answered in under 5 seconds
+| Question | Answer |
+|---|---|
+| What is late? | "Overdue" count in the summary strip, and an Overdue group at the top of the list with "Xd late" on each item |
+| What is blocked / waiting? | "Blocked" and "Waiting on client" counts, and their own groups right below Overdue |
+| What is due soon, and what's mine? | "Due today" and "Due this week" counts, a "Due in the next 7 days" group, and an Owner filter |
 
-## Your task
+## What I removed
+- The flat 50-row list where every job looked identical.
+- Done work as a visible part of the list: it is still there, but collapsed by default.
+- Nothing else. No columns or fields were dropped: ID, title, client, brand, type, status,
+  priority, owners and due date are all still shown for every job.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What I grouped
+Jobs are grouped by what needs action, in this order: Overdue → Blocked → Waiting on client →
+Due in the next 7 days → Later → Done. An item sits in the first group that fits, so a job that
+is both blocked and overdue appears once, under Overdue, with its status tag still saying
+Blocked. Within a group, items are sorted by due date, then priority.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## What I moved
+- Late and blocked work moved from "somewhere in the list" to the very top.
+- Counts moved above the list so the answer is visible before any scrolling.
+- Done work moved to the bottom and is collapsed.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## Why
+A person at 10 am is deciding what to chase, not browsing. Ordering by urgency means the
+first screen is the to-do list. Counts give the answer to "how bad is it" in a glance, and the
+groups tell them where to look. I kept every field so nothing the person needs is lost; I only
+changed order, grouping and what is collapsed.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Filters, themes, devices
+- Search, client, status and owner filters all work on the real data in `data/`.
+- Light and dark themes (follows the system setting; toggle is remembered).
+- Phone layout turns table rows into cards. Tested on a real phone.
+- Three states: normal, empty (no data, with a message), and 5× data.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## Decisions and trade-offs
+- Summary counts are per item state, so a blocked-and-overdue job counts in both "Overdue"
+  and "Blocked" but is listed once.
+- Date logic uses the `today` value in the data file, not the browser's date, so the
+  demo stays consistent.
 
-**AI tools are allowed.** Add a short note on how you used them.
+## How I used AI
+I used Claude to ... (be specific: e.g. discuss the 3 questions, draft the grouping logic
+and CSS, and debug; I reviewed and changed ... myself.)
 
-## Run it
-
-No install needed. From this folder:
-
-```bash
-python3 -m http.server 8000
-# or: npx serve .
-```
-
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
-
-## The data
-
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+## Run locally
+python -m http.server 8000, then open http://localhost:8000
