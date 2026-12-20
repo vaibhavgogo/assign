@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>All work · Workspace</title>
+  <script>
+    // Set the theme before first paint to avoid a flash.
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
@@ -34,6 +43,23 @@
       <h1>All work</h1>
       <p class="subtitle" id="subtitle"></p>
     </header>
+
+    <section id="summary" class="summary" aria-label="Summary"></section>
+
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search title, client, brand, ID" aria-label="Search work">
+      <select id="f-client" aria-label="Client"></select>
+      <select id="f-status" aria-label="Status"></select>
+      <select id="f-owner" aria-label="Owner"></select>
+      <button id="clear" type="button">Clear</button>
+      <span class="spacer"></span>
+      <select id="data-mode" aria-label="Demo data">
+        <option value="normal">Demo: normal</option>
+        <option value="empty">Demo: empty</option>
+        <option value="x5">Demo: 5× data</option>
+      </select>
+      <button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button>
+    </div>
 
     <table class="work-table">
       <thead>

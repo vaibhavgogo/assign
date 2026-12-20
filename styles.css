@@ -1,3 +1,19 @@
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1b1a16;
+  --sidebar: #23211c;
+  --rule: #38352d;
+  --ink: #ece8dc;
+  --ink-soft: #bcb7a9;
+  --muted: #6e695d;
+  --faint: #8f8a7d;
+  --accent: #d9a15b;
+  --todo: #a09b8e;
+  --done: #8fb277;
+  --overdue: #f0705f;
+}
 :root {
   --page: #f4f1e6;
   --sidebar: #ebe7d9;
@@ -161,14 +177,64 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+/* Status colours for every status */
+.status.in_progress { color: var(--ink); }
+.status.blocked { color: var(--overdue); }
 
-.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
-.summary-card { border: 1px solid #8884; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; }
-.summary-card .n { font-size: 28px; font-weight: 700; line-height: 1.1; }
-.summary-card .l { font-size: 13px; opacity: .75; }
-.summary-card.danger .n { color: #d92d20; }
-.summary-card.warn .n { color: #b54708; }
-.group-row th { text-align: left; padding: 14px 8px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-.group-row .count { opacity: .6; font-weight: 400; margin-left: 4px; }
-.group-row.overdue th { color: #d92d20; }
-.due.is-overdue small { color: #d92d20; font-weight: 600; margin-left: 4px; }
+/* Summary strip */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.summary-card { background: var(--sidebar); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.summary-card .n { font: 400 32px/1 var(--serif); }
+.summary-card .l { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.summary-card.danger .n { color: var(--overdue); }
+.summary-card.warn .n { color: var(--accent); }
+
+/* Toolbar */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.toolbar .spacer { flex: 1; }
+.toolbar input, .toolbar select, .toolbar button {
+  font: inherit; color: var(--ink); background: var(--page);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; min-height: 34px;
+}
+.toolbar input { flex: 1 1 220px; min-width: 0; }
+.toolbar button { cursor: pointer; }
+.toolbar :focus-visible, .group-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Group headers */
+.group-row th { padding: 18px 0 6px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.group-row .count { color: var(--muted); margin-left: 4px; }
+.group-row.overdue th, .group-row.blocked th { color: var(--overdue); }
+.group-toggle { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* Overdue emphasis */
+.due.is-overdue small { font: 500 11px var(--sans); margin-left: 4px; }
+
+/* Empty states */
+.empty { padding: 56px 16px; text-align: center; color: var(--ink-soft); }
+.empty strong { display: block; font: 400 22px var(--serif); color: var(--ink); margin-bottom: 6px; }
+.empty button { margin-top: 12px; font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+
+/* Phone */
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .sidebar { width: auto; padding: 14px 16px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .brand { margin-bottom: 10px; padding-bottom: 10px; }
+  .nav-label { display: none; }
+  .sidebar nav { display: flex; gap: 16px; overflow-x: auto; white-space: nowrap; }
+  #client-links { display: contents; }
+  .main { padding: 20px 16px 40px; }
+  h1 { font-size: 32px; }
+  .toolbar select { flex: 1 1 40%; }
+  .toolbar .spacer { display: none; }
+}
+
+@media (max-width: 720px) {
+  .work-table, .work-table tbody, .work-table tr, .work-table td, .work-table th { display: block; }
+  .work-table thead { display: none; }
+  .work-table tr.item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .work-table tr.item td { padding: 0; border: 0; white-space: normal; }
+  .work-table tr.item td.title { order: 1; flex: 1 1 calc(100% - 110px); font-size: 14px; padding-right: 0; }
+  .work-table tr.item td.due { order: 2; margin-left: auto; }
+  .work-table tr.item td { order: 3; }
+  .work-table tr.item td.id { order: 4; }
+}
