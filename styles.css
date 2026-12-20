@@ -161,3 +161,14 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.summary-card { border: 1px solid #8884; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; }
+.summary-card .n { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.summary-card .l { font-size: 13px; opacity: .75; }
+.summary-card.danger .n { color: #d92d20; }
+.summary-card.warn .n { color: #b54708; }
+.group-row th { text-align: left; padding: 14px 8px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.group-row .count { opacity: .6; font-weight: 400; margin-left: 4px; }
+.group-row.overdue th { color: #d92d20; }
+.due.is-overdue small { color: #d92d20; font-weight: 600; margin-left: 4px; }
